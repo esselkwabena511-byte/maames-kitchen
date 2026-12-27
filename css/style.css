@@ -1,0 +1,87 @@
+/* Colours and fonts: change them here */
+:root {
+  --burnt-orange: #ffffff;
+  --burnt-orange-dark: #923816;
+  --white: #b94a20;
+  --cream: #fffaf5;
+  --ink: #32180f;
+  --head: "Young Serif", Georgia, serif;
+  --body: "Figtree", system-ui, sans-serif;
+}
+
+/* Base */
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--white); color: var(--ink); font: 1.05rem/1.55 var(--body); padding-bottom: 5.5rem; }
+h1, h2, h3, .brand { font-family: var(--head); font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 10vw, 3.8rem); }
+h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+.wrap { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+p { margin-bottom: .75rem; max-width: 38rem; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--white); }
+
+/* Buttons */
+.btn { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 1.2rem;
+  background: var(--burnt-orange); color: var(--white); padding: 1rem 1.5rem; border-radius: .5rem; margin: 1.25rem 0; }
+.btn.small { font-size: 1rem; padding: .75rem; margin: 0; }
+.sticky { position: fixed; left: 1rem; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); margin: 0; box-shadow: 0 4px 16px #0006; }
+
+/* Hero */
+.hero { background: var(--burnt-orange); color: var(--white); }
+.hero .btn, .about .btn { background: var(--white); color: var(--burnt-orange); }
+.brand { color: inherit; font-size: 1.3rem; margin-bottom: 1.25rem; }
+.nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: -0.75rem 0 1.25rem; }
+.nav a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .25rem; padding: .35rem .65rem; border-radius: .35rem; }
+.nav a[aria-current="page"] { background: var(--white); color: var(--burnt-orange); text-decoration: none; }
+h1 { margin-bottom: 1rem; }
+
+/* Photo placeholders */
+.photo, img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .5rem; }
+img { height: auto; }
+.photo { display: grid; place-items: center; background: var(--cream); color: var(--burnt-orange-dark); border: 2px dashed var(--burnt-orange); }
+.wide { aspect-ratio: 16 / 10; }
+
+/* Today's favourites */
+.dishes { display: grid; gap: 2.5rem; }
+.dish h3 { font-size: 1.4rem; margin: .75rem 0 .25rem; }
+.price { font-size: 1.35rem; font-weight: 700; color: var(--burnt-orange); }
+
+/* Menu */
+.menu { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.menu-item { display: block; height: 100%; color: var(--burnt-orange); text-decoration: none; background: var(--white); border: 2px solid var(--burnt-orange-dark); border-radius: .5rem; padding: 1.25rem; }
+.menu-item h3 { margin-bottom: .35rem; }
+.menu-item .price { color: var(--burnt-orange); }
+.menu-item:hover { background: var(--cream); color: var(--ink); }
+.menu-item:hover .price { color: var(--burnt-orange-dark); }
+
+/* Supporting pages */
+.content-grid { display: grid; gap: 1.25rem; }
+.content-card { background: var(--cream); border: 1px solid #b94a2033; border-left: .35rem solid var(--burnt-orange); border-radius: .5rem; padding: 1.5rem; }
+.content-card h2 { margin-bottom: .75rem; }
+.text-cta { display: inline-block; color: var(--burnt-orange-dark); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .25rem; }
+
+/* About */
+.about { background: var(--burnt-orange); color: var(--white); }
+
+/* Opening hours and location */
+table { width: 100%; max-width: 28rem; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #b94a2033; font-weight: 400; }
+td { text-align: right; }
+tr.today { background: var(--burnt-orange); color: var(--white); }
+tr.today th, tr.today td { font-weight: 700; }
+#status { font-weight: 700; }
+.link { font-weight: 700; color: var(--burnt-orange); }
+
+/* Footer */
+footer { background: var(--burnt-orange); color: var(--white); }
+
+/* Larger screens */
+@media (min-width: 46rem) {
+  .dishes { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .menu { grid-template-columns: repeat(2, 1fr); }
+  .content-grid { grid-template-columns: repeat(2, 1fr); }
+  .dish { display: flex; flex-direction: column; }
+  .dish .btn { margin-top: auto; }
+  .hero .btn { display: inline-block; }
+  .sticky { left: auto; }
+}

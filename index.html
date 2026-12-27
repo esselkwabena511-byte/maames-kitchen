@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maame's Kitchen | Home-cooked Ghanaian food</title>
+  <meta name="description" content="Jollof, waakye, banku and tilapia, and fufu in Adum, Kumasi. Order on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap">
+      <p class="brand">Maame's Kitchen</p>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+      </nav>
+      <h1>Home-cooked Ghanaian food in Adum</h1>
+      <p>Quick, affordable lunch for workers and students, and food for family events.</p>
+      <a class="btn" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order on WhatsApp</a>
+      <img class="photo wide" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="A colorful spread of freshly prepared dishes" width="1200" height="750" fetchpriority="high">
+    </div>
+  </header>
+
+  <main>
+    <!-- Today's favourites: change dishes and prices here -->
+    <section class="wrap">
+      <h2>Today's favourites</h2>
+      <div class="dishes">
+      <article class="dish">
+        <img class="photo" src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A vibrant serving of rice and chicken" width="800" height="600" loading="lazy">
+        <h3>Jollof</h3>
+        <p>Smoky rice with chicken.</p>
+        <p class="price">GH₵ 35</p>
+        <a class="btn small" data-msg="Hello Maame's Kitchen, I would like to order Jollof." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order%20Jollof.">Order jollof</a>
+      </article>
+      <article class="dish">
+        <img class="photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A colorful rice and vegetable dish" width="800" height="600" loading="lazy">
+        <h3>Waakye</h3>
+        <p>Rice and beans with shito, gari and egg.</p>
+        <p class="price">GH₵ 30</p>
+        <a class="btn small" data-msg="Hello Maame's Kitchen, I would like to order Waakye." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order%20Waakye.">Order waakye</a>
+      </article>
+      <article class="dish">
+        <img class="photo" src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Grilled fish served with a fresh accompaniment" width="800" height="600" loading="lazy">
+        <h3>Banku and tilapia</h3>
+        <p>Grilled tilapia with fresh pepper.</p>
+        <p class="price">GH₵ 70</p>
+        <a class="btn small" data-msg="Hello Maame's Kitchen, I would like to order Banku and tilapia." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order%20Banku%20and%20tilapia.">Order banku and tilapia</a>
+      </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about">
+      <div class="wrap">
+        <h2>Food like Maame makes it</h2>
+        <p>We cook home-style Ghanaian meals in Adum: jollof, waakye, banku and tilapia, and fufu with light soup.</p>
+        <p>Feeding a family gathering or an event? Send us the date and number of people.</p>
+        <a class="btn" data-msg="Hello Maame's Kitchen, I would like to order food for an event. Date: ... Number of people: ..." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order%20food%20for%20an%20event.%20Date%3A%20...%20Number%20of%20people%3A%20...">Ask about event orders</a>
+      </div>
+    </section>
+
+    <!-- Opening hours: edit data-open, data-close AND the visible text -->
+    <section class="wrap">
+      <h2>Opening hours</h2>
+      <p id="status" aria-live="polite"></p>
+      <table>
+        <tr data-day="1" data-open="08:00" data-close="18:00"><th scope="row">Monday</th><td>8am to 6pm</td></tr>
+        <tr data-day="2" data-open="08:00" data-close="18:00"><th scope="row">Tuesday</th><td>8am to 6pm</td></tr>
+        <tr data-day="3" data-open="08:00" data-close="18:00"><th scope="row">Wednesday</th><td>8am to 6pm</td></tr>
+        <tr data-day="4" data-open="08:00" data-close="18:00"><th scope="row">Thursday</th><td>8am to 6pm</td></tr>
+        <tr data-day="5" data-open="08:00" data-close="18:00"><th scope="row">Friday</th><td>8am to 6pm</td></tr>
+        <tr data-day="6" data-open="09:00" data-close="17:00"><th scope="row">Saturday</th><td>9am to 5pm</td></tr>
+        <tr data-day="0" data-open="" data-close=""><th scope="row">Sunday</th><td>Closed</td></tr>
+      </table>
+    </section>
+
+    <!-- Location -->
+    <section class="wrap">
+      <h2>Find us</h2>
+      <p>Adum, Kumasi. [Add your street and a nearby landmark]</p>
+      <!-- Replace this link with your own Google Maps "Share" link -->
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Adum%2C+Kumasi">Open Adum in Google Maps</a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <p class="brand">Maame's Kitchen</p>
+      <p>WhatsApp or call: <a href="tel:+233556932597">055 693 2597</a></p>
+      <p>&copy; <span id="year">2026</span> Maame's Kitchen</p>
+    </div>
+  </footer>
+
+  <!-- Order button that stays on screen on phones -->
+  <a class="btn sticky" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order on WhatsApp</a>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
