@@ -49,6 +49,7 @@ img { height: auto; }
 /* Menu */
 .menu { list-style: none; padding: 0; display: grid; gap: 1rem; }
 .menu-item { display: block; height: 100%; color: var(--burnt-orange); text-decoration: none; background: var(--white); border: 2px solid var(--burnt-orange-dark); border-radius: .5rem; padding: 1.25rem; }
+.menu-item-photo { display: block; width: calc(100% + 2.5rem); max-width: none; aspect-ratio: 4 / 3; height: auto; margin: -1.25rem -1.25rem 1rem; border-radius: .35rem .35rem 0 0; object-fit: cover; }
 .menu-item h3 { margin-bottom: .35rem; }
 .menu-item .price { color: var(--burnt-orange); }
 .menu-item:hover { background: var(--cream); color: var(--ink); }
