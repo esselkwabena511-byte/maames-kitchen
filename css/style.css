@@ -39,9 +39,10 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow
 
 /* Hero */
 .hero { background: var(--burnt-orange); color: var(--white); }
+.hero .wrap { padding-top: 1.25rem; }
 .hero .btn, .about .btn { background: var(--white); color: var(--burnt-orange); }
 .brand { color: inherit; font-size: 1.3rem; margin-bottom: 1.25rem; }
-.nav-toggle { position: fixed; z-index: 40; top: .75rem; right: .75rem; left: auto; border: 0; border-radius: .4rem; background: var(--white); color: var(--burnt-orange); font: 700 1rem/1 var(--body); padding: .7rem .85rem; box-shadow: 0 4px 14px #32180f55; cursor: pointer; }
+.nav-toggle { position: static; display: block; z-index: 40; border: 0; border-radius: .4rem; background: var(--white); color: var(--burnt-orange); font: 700 1rem/1 var(--body); padding: .7rem .85rem; margin: 0 0 1.25rem auto; box-shadow: 0 4px 14px #32180f55; cursor: pointer; }
 .nav { position: fixed; z-index: 60; inset: 0 auto 0 0; width: min(17rem, 82vw); display: flex; flex-direction: column; gap: .55rem; margin: 0; padding: 1.25rem; background: #ffffff; color: var(--burnt-orange-dark); transform: translateX(-105%); transition: transform .28s ease; box-shadow: 8px 0 30px #32180f55; }
 .nav.is-open { transform: translateX(0); }
 .nav-title { font-family: var(--head); font-size: 1.35rem; margin: 1.8rem 0 .75rem; }
@@ -104,6 +105,15 @@ img { height: auto; }
 .checkout-button { border: 0; border-radius: .4rem; background: var(--burnt-orange-dark); color: #fff; font: 700 1rem var(--body); padding: .85rem; cursor: pointer; }
 .cart-overlay { position: fixed; z-index: 65; inset: 0; background: #32180f99; opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility .28s ease; }
 .cart-overlay.is-visible { opacity: 1; visibility: visible; }
+.payment-dialog { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; background: #32180f99; padding: 1rem; }
+.payment-dialog[hidden] { display: none; }
+.payment-dialog-inner { position: relative; width: min(32rem, 100%); max-height: 90vh; overflow-y: auto; background: #fff; color: var(--ink); border-radius: .5rem; padding: 1.5rem; }
+.payment-close { position: absolute; top: .5rem; right: .75rem; border: 0; background: transparent; color: var(--ink); font-size: 2rem; cursor: pointer; }
+.payment-form { display: grid; gap: .75rem; }
+.payment-form label { display: grid; gap: .35rem; font-weight: 700; }
+.payment-form input, .payment-form select { width: 100%; border: 1px solid #b94a2088; border-radius: .35rem; padding: .7rem; font: 1rem var(--body); background: #fff; }
+.payment-total { margin: .25rem 0; }
+.payment-success .btn { background: var(--white); color: var(--burnt-orange); }
 
 /* Supporting pages */
 .content-grid { display: grid; gap: 1.25rem; }

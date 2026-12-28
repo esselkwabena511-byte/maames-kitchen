@@ -26,13 +26,13 @@
       <div class="nav-overlay" aria-hidden="true"></div>
       <h1>Our menu</h1>
       <p>Fresh, home-cooked favourites made for lunch, family meals and special gatherings.</p>
-      <a class="btn" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Choose a dish on WhatsApp</a>
+      <a class="btn" href="#rice-dishes">Choose dishes</a>
     </div>
   </header>
 
   <main>
     <!-- Rice dishes -->
-    <section class="wrap">
+    <section class="wrap" id="rice-dishes">
       <h2>Rice dishes</h2>
       <ul class="menu">
         <li><a class="menu-item" data-msg="Hello Maame's Kitchen, I would like to order Jollof." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order%20Jollof.">
@@ -105,10 +105,35 @@
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Location<input name="location" autocomplete="street-address" required></label>
       <label>Active phone number<input name="phone" type="tel" autocomplete="tel" required></label>
-      <button class="checkout-button" type="submit">Checkout on WhatsApp</button>
+      <button class="checkout-button" type="submit">Make payment</button>
     </form>
   </aside>
   <div class="cart-overlay" aria-hidden="true"></div>
+
+  <section class="payment-dialog" id="payment-dialog" role="dialog" aria-modal="true" aria-labelledby="payment-title" hidden>
+    <div class="payment-dialog-inner">
+      <button class="payment-close" type="button" aria-label="Close payment">×</button>
+      <h2 id="payment-title">Complete payment</h2>
+      <p>Send the order total to Maame's Kitchen Mobile Money number <strong>0556633773</strong>, then enter your payment reference below.</p>
+      <form class="payment-form">
+        <label>Payment method
+          <select name="method" required>
+            <option value="">Choose a payment method</option>
+            <option>MTN MoMo</option>
+            <option>Telecel Cash</option>
+            <option>AT Money</option>
+          </select>
+        </label>
+        <label>Payment/reference number<input name="reference" required></label>
+        <p class="payment-total">Total: <strong>GH₵ 0</strong></p>
+        <button class="checkout-button" type="submit">Confirm payment &amp; place order</button>
+      </form>
+      <div class="payment-success" hidden>
+        <p><strong>Order submitted.</strong> Your order is now available in the admin dashboard.</p>
+        <a class="btn whatsapp-confirmation" href="#" target="_blank" rel="noopener">Send order details on WhatsApp</a>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer>

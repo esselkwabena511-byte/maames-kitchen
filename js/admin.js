@@ -147,3 +147,13 @@ $("cover").onchange = function (e) {
 $("cover-reset").onclick = () => { data.cover = ""; data.covers = []; save(); };
 
 drawOrders(); drawPrices();
+
+window.addEventListener("storage", function (event) {
+  if (event.key !== KEY || !event.newValue) return;
+  try {
+    Object.assign(data, JSON.parse(event.newValue));
+    drawOrders();
+  } catch (error) {
+    $("msg").textContent = "Could not refresh dashboard data.";
+  }
+});

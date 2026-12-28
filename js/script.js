@@ -1,11 +1,6 @@
 // WhatsApp number in international form (233, then drop the first 0)
 const WHATSAPP = "233556633773";
 
-// Build every WhatsApp link from the number and each button's message
-document.querySelectorAll("[data-msg]").forEach(function (link) {
-  link.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(link.dataset.msg);
-});
-
 // Highlight today and show open or closed (Ghana time is UTC)
 const now = new Date();
 const row = document.querySelector('tr[data-day="' + now.getUTCDay() + '"]');
@@ -69,10 +64,11 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   revealTargets.forEach(function (target) { target.classList.add("is-visible"); });
 }
 
-// Menu cart and combined WhatsApp checkout.
+// Menu cart and payment checkout.
 const cartItems = document.querySelector(".cart-items");
 if (cartItems) {
   let cart = {};
+  let checkoutCustomer = null;
 
   function getStoredCart() {
     try { cart = JSON.parse(localStorage.getItem("maames-cart")) || {}; } catch (error) { cart = {}; }
@@ -175,29 +171,58 @@ if (cartItems) {
       alert("Please add at least one item to your cart.");
       return;
     }
-    const form = new FormData(event.currentTarget);
+    checkoutCustomer = Object.fromEntries(new FormData(event.currentTarget));
+    const total = Object.keys(cart).reduce(function (sum, name) { return sum + cart[name].price * cart[name].quantity; }, 0);
+    document.querySelector(".payment-total strong").textContent = "GH₵ " + total;
+    document.querySelector(".payment-success").hidden = true;
+    document.querySelector(".payment-form").hidden = false;
+    document.getElementById("payment-dialog").hidden = false;
+  });
+
+  document.querySelector(".payment-close").addEventListener("click", function () {
+    document.getElementById("payment-dialog").hidden = true;
+  });
+
+  document.querySelector(".payment-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (Object.keys(cart).length === 0) return;
+    const payment = Object.fromEntries(new FormData(event.currentTarget));
     const lines = Object.keys(cart).map(function (name) {
       return "- " + name + " x " + cart[name].quantity + " (GH₵ " + (cart[name].price * cart[name].quantity) + ")";
     });
     const total = Object.keys(cart).reduce(function (sum, name) { return sum + cart[name].price * cart[name].quantity; }, 0);
-    const message = "Hello Maame's Kitchen, I would like to place an order.\n\n" +
-      lines.join("\n") + "\n\nTotal: GH₵ " + total +
-      "\n\nName: " + form.get("name") +
-      "\nEmail: " + form.get("email") +
-      "\nLocation: " + form.get("location") +
-      "\nActive phone: " + form.get("phone");
-    const orders = JSON.parse(localStorage.getItem("maames-orders") || "[]");
-    orders.push({
-      id: "MK-" + Date.now(),
-      createdAt: new Date().toISOString(),
-      customer: { name: form.get("name"), email: form.get("email"), location: form.get("location"), phone: form.get("phone") },
-      items: Object.keys(cart).map(function (name) { return { name: name, quantity: cart[name].quantity, price: cart[name].price }; }),
+    let adminData;
+    try { adminData = JSON.parse(localStorage.getItem("maame-admin-data")); } catch (error) { adminData = null; }
+    adminData = Object.assign({ orders: [], items: [], prices: {}, itemImages: {}, notice: "", noticeEnabled: true, noticeType: "promo", cover: "", covers: [] }, adminData || {});
+    adminData.orders.unshift({
+      name: checkoutCustomer.name,
+      phone: checkoutCustomer.phone,
+      items: lines.join("\n"),
       total: total,
-      payment: "pending",
-      status: "new"
+      status: "New",
+      paid: true,
+      time: new Date().toLocaleString("en-GB"),
+      email: checkoutCustomer.email,
+      location: checkoutCustomer.location,
+      paymentMethod: payment.method,
+      paymentReference: payment.reference
     });
-    localStorage.setItem("maames-orders", JSON.stringify(orders));
-    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+    localStorage.setItem("maame-admin-data", JSON.stringify(adminData));
+    cart = {};
+    saveCart();
+    renderCart();
+
+    const message = "Hello Maame's Kitchen, I have paid and placed an order.\n\n" +
+      lines.join("\n") + "\n\nTotal: GH₵ " + total +
+      "\nPayment method: " + payment.method +
+      "\nPayment reference: " + payment.reference +
+      "\n\nName: " + checkoutCustomer.name +
+      "\nEmail: " + checkoutCustomer.email +
+      "\nLocation: " + checkoutCustomer.location +
+      "\nActive phone: " + checkoutCustomer.phone;
+    document.querySelector(".whatsapp-confirmation").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
+    document.querySelector(".payment-form").hidden = true;
+    document.querySelector(".payment-success").hidden = false;
   });
 
   renderCart();
