@@ -1,0 +1,8 @@
+[hidden] { display: none !important; }
+#dash h2 { margin: 2.5rem 0 1rem; }
+main label { display: block; font-weight: 700; margin-bottom: 1rem; max-width: 30rem; }
+main input, main select, main textarea { display: block; width: 100%; font: inherit; padding: .7rem; border: 2px solid #5a1e14; border-radius: .4rem; }
+main button { font: inherit; font-weight: 700; background: #f0b429; color: #2b140e; border: 0; border-radius: .4rem; padding: .7rem 1.2rem; margin: 0 .5rem .5rem 0; cursor: pointer; }
+.order { border: 1px solid #5a1e14; border-radius: .5rem; padding: 1rem; margin-bottom: 1rem; }
+.order p { white-space: pre-wrap; }
+.order select { margin-bottom: .75rem; }

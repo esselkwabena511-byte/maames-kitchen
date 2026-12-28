@@ -1,0 +1,26 @@
+[hidden] { display: none !important; }
+#dash h2 { margin: 2.5rem 0 1rem; }
+main label { display: block; font-weight: 700; margin-bottom: 1rem; max-width: 30rem; }
+main input, main select, main textarea { display: block; width: 100%; font: inherit; padding: .7rem; border: 2px solid #5a1e14; border-radius: .4rem; }
+main button { font: inherit; font-weight: 700; background: #f0b429; color: #2b140e; border: 0; border-radius: .4rem; padding: .7rem 1.2rem; margin: 0 .5rem .5rem 0; cursor: pointer; }
+.order { border: 1px solid #5a1e14; border-radius: .5rem; padding: 1rem; margin-bottom: 1rem; }
+.order p { white-space: pre-wrap; }
+.order select { margin-bottom: .75rem; }
+.dashboard-shell { display: grid; grid-template-columns: 13rem minmax(0,1fr); min-height: 70vh; background: #fff; border-radius: .6rem; overflow: hidden; box-shadow: 0 8px 24px #32180f18; }
+.admin-sidebar { background: #fff; border-right: 1px solid #d9c4ba; padding: 1rem .75rem; display: flex; flex-direction: column; gap: .35rem; }
+.admin-sidebar-title { font-family: var(--head); font-size: 1.2rem; margin: .25rem .5rem .75rem; }
+.admin-section-link { text-align: left; background: transparent !important; color: #32180f !important; margin: 0 !important; }
+.admin-section-link.active { background: #923816 !important; color: #fff !important; }
+.dashboard-content { min-width: 0; padding: 1.25rem; }
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+.menu-admin-row { display: grid; grid-template-columns: 4.5rem minmax(8rem,1fr) 7rem 10rem; gap: .75rem; align-items: center; margin-bottom: .75rem; }
+.menu-admin-row img { width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: .35rem; background: #eee; }
+.menu-admin-row input { margin: 0; }
+@media (max-width: 46rem) {
+  .dashboard-shell { grid-template-columns: 1fr; }
+  .admin-sidebar { border-right: 0; border-bottom: 1px solid #d9c4ba; flex-direction: row; overflow-x: auto; }
+  .admin-sidebar-title { display: none; }
+  .menu-admin-row { grid-template-columns: 4.5rem 1fr; }
+  .menu-admin-row input { grid-column: 2; }
+}

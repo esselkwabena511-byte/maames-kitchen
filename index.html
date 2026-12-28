@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maame's Kitchen | Home-cooked Ghanaian food</title>
-  <meta name="description" content="Jollof, waakye, banku and tilapia, and fufu in Adum, Kumasi. Order on WhatsApp.">
+  <title>Maame's Kitchen | Tastes Like Home </title>
+  <meta name="description" content="Jollof, waakye, banku and tilapia, and fufu in Adum, Kumasi. Order your choice.">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div id="announcement-banner" class="announcement-banner" hidden></div>
   <!-- Hero -->
   <header class="hero">
     <div class="wrap">
@@ -22,12 +23,15 @@
         <a href="menu.html">Menu</a>
         <a href="About.html">About</a>
         <a href="Contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
       </nav>
       <div class="nav-overlay" aria-hidden="true"></div>
       <h1>Home-cooked Ghanaian food in Adum</h1>
       <p>Quick, affordable lunch for workers and students, and food for family events.</p>
-      <a class="btn" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order on WhatsApp</a>
-      <img class="photo wide" src="images/cover-image.jpeg" alt="Fresh Ghanaian food served in a bowl" width="1200" height="750" fetchpriority="high">
+      <a class="btn" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order your choice</a>
+      <div id="cover-slideshow" class="cover-slideshow" aria-label="Featured dishes">
+        <img id="cover-image" class="photo wide" src="images/cover-image.jpeg" alt="Fresh Ghanaian food served in a bowl" width="1200" height="750" fetchpriority="high">
+      </div>
     </div>
   </header>
 
@@ -104,7 +108,8 @@
   </footer>
 
   <!-- Order button that stays on screen on phones -->
-  <a class="btn sticky" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order on WhatsApp</a>
+  <a class="btn sticky" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order your choice</a>
+  <script src="js/site-data.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
 </html>
