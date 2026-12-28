@@ -1,5 +1,5 @@
 // WhatsApp number in international form (233, then drop the first 0)
-const WHATSAPP = "23356932597";
+const WHATSAPP = "233556633773";
 
 // Build every WhatsApp link from the number and each button's message
 document.querySelectorAll("[data-msg]").forEach(function (link) {
