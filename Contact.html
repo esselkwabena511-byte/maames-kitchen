@@ -14,15 +14,19 @@
   <header class="hero">
     <div class="wrap">
       <p class="brand">Maame's Kitchen</p>
-      <nav class="nav" aria-label="Main">
+      <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-expanded="false">☰ <span>Menu</span></button>
+      <nav class="nav" id="main-navigation" aria-label="Main">
+        <button class="nav-close" type="button" aria-label="Close navigation">×</button>
+        <p class="nav-title">Maame's Kitchen</p>
         <a href="index.html">Home</a>
         <a href="menu.html">Menu</a>
         <a href="About.html">About</a>
         <a href="Contact.html" aria-current="page">Contact</a>
       </nav>
+      <div class="nav-overlay" aria-hidden="true"></div>
       <h1>Contact & location</h1>
       <p>Questions, group orders or event enquiries? Our team is ready to help.</p>
-      <a class="btn" data-msg="Hello Maame's Kitchen, I would like to place an order." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20place%20an%20order.">Order on WhatsApp</a>
+      <a class="btn" data-msg="Hello Maame's Kitchen, I would like to place an order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20place%20an%20order.">Order on WhatsApp</a>
     </div>
   </header>
 
@@ -31,9 +35,9 @@
     <section class="wrap content-grid">
       <article class="content-card">
         <h2>Talk to us</h2>
-        <p><strong>WhatsApp:</strong><br><a class="link" data-msg="Hello Maame's Kitchen, I have a question." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20have%20a%20question.">Send us a message</a></p>
-        <p><strong>Phone:</strong><br><a class="link" href="tel:+233556932597">055 693 2597</a></p>
-        <a class="text-cta" data-msg="Hello Maame's Kitchen, I would like to place an order." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20place%20an%20order.">Place an order &rarr;</a>
+        <p><strong>WhatsApp:</strong><br><a class="link" data-msg="Hello Maame's Kitchen, I have a question." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20have%20a%20question.">Send us a message</a></p>
+        <p><strong>Phone:</strong><br><a class="link" href="tel:+233556633773">0556633773</a></p>
+        <a class="text-cta" data-msg="Hello Maame's Kitchen, I would like to place an order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20place%20an%20order.">Place an order &rarr;</a>
       </article>
       <article class="content-card">
         <h2>Find us</h2>
@@ -48,13 +52,13 @@
   <footer>
     <div class="wrap">
       <p class="brand">Maame's Kitchen</p>
-      <p>WhatsApp or call: <a href="tel:+233556932597">055 693 2597</a></p>
+      <p>WhatsApp or call: <a href="tel:+233556633773">0556633773</a></p>
       <p>&copy; <span id="year">2026</span> Maame's Kitchen</p>
     </div>
   </footer>
 
   <!-- Order button that stays on screen on phones -->
-  <a class="btn sticky" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order on WhatsApp</a>
+  <a class="btn sticky" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order on WhatsApp</a>
   <script src="js/script.js" defer></script>
 </body>
 </html>

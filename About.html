@@ -14,12 +14,16 @@
   <header class="hero">
     <div class="wrap">
       <p class="brand">Maame's Kitchen</p>
-      <nav class="nav" aria-label="Main">
+      <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-expanded="false">☰ <span>Menu</span></button>
+      <nav class="nav" id="main-navigation" aria-label="Main">
+        <button class="nav-close" type="button" aria-label="Close navigation">×</button>
+        <p class="nav-title">Maame's Kitchen</p>
         <a href="index.html">Home</a>
         <a href="menu.html">Menu</a>
         <a href="About.html" aria-current="page">About</a>
         <a href="Contact.html">Contact</a>
       </nav>
+      <div class="nav-overlay" aria-hidden="true"></div>
       <h1>About Maame's Kitchen</h1>
       <p>Warm Ghanaian cooking, generous portions and friendly service in the heart of Adum.</p>
       <a class="btn" href="menu.html">Explore our menu</a>
@@ -37,7 +41,7 @@
       <article class="content-card">
         <h2>Made for every occasion</h2>
         <p>Stop by for a quick, affordable meal, or let us cater your family gathering or event.</p>
-        <a class="text-cta" data-msg="Hello Maame's Kitchen, I would like to ask about an event order." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20ask%20about%20an%20event%20order.">Ask about event orders &rarr;</a>
+        <a class="text-cta" data-msg="Hello Maame's Kitchen, I would like to ask about an event order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20ask%20about%20an%20event%20order.">Ask about event orders &rarr;</a>
       </article>
     </section>
   </main>
@@ -46,13 +50,13 @@
   <footer>
     <div class="wrap">
       <p class="brand">Maame's Kitchen</p>
-      <p>WhatsApp or call: <a href="tel:+233556932597">055 693 2597</a></p>
+      <p>WhatsApp or call: <a href="tel:+233556633773">0556633773</a></p>
       <p>&copy; <span id="year">2026</span> Maame's Kitchen</p>
     </div>
   </footer>
 
   <!-- Order button that stays on screen on phones -->
-  <a class="btn sticky" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556932597?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order on WhatsApp</a>
+  <a class="btn sticky" data-msg="Hello Maame's Kitchen, I would like to order." href="https://wa.me/233556633773?text=Hello%20Maame%27s%20Kitchen%2C%20I%20would%20like%20to%20order.">Order on WhatsApp</a>
   <script src="js/script.js" defer></script>
 </body>
 </html>
