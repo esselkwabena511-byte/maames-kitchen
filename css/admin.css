@@ -97,6 +97,7 @@ body:has(.dashboard-shell) > footer { display: none; }
 .admin-sidebar .admin-section-link.active { background: #923816 !important; color: #fff !important; box-shadow: 0 6px 16px #1a0b0740; }
 .admin-sidebar .admin-section-link.active span { color: #fff; }
 .admin-sidebar-logout { margin-top: auto; border: 0; background: transparent; color: #f8ede7; padding: .75rem; text-align: left; font-weight: 700; cursor: pointer; }
+.admin-sidebar-toggle, .admin-sidebar-overlay { display: none; }
 .dashboard-content { padding: 1.5rem 1.75rem 2.5rem; background: #fffaf5; }
 .dashboard-content { font-size: .88rem; }
 .dashboard-content h2 { font-size: 1.45rem; }
@@ -147,8 +148,14 @@ body:has(.dashboard-shell) > footer { display: none; }
 }
 @media (max-width: 46rem) {
   body:has(.dashboard-shell) { padding-bottom: 0; }
-  .dashboard-shell { grid-template-columns: 10.5rem minmax(0, 1fr); }
-  .admin-sidebar { position: sticky; top: 0; height: 100vh; min-height: 100vh; padding: .75rem .45rem; flex-direction: column; align-items: stretch; }
+  .dashboard-shell { grid-template-columns: 1fr; }
+  .admin-sidebar { position: fixed; z-index: 80; inset: 0 auto 0 0; width: min(16rem, 82vw); height: 100vh; min-height: 100vh; padding: .75rem .45rem; flex-direction: column; align-items: stretch; transform: translateX(-105%); transition: transform .28s ease; box-shadow: 8px 0 30px #32180f55; }
+  .admin-sidebar.is-open { transform: translateX(0); }
+  .admin-sidebar-overlay { position: fixed; z-index: 70; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: #32180f99; opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility .28s ease; }
+  .admin-sidebar-overlay.is-visible { opacity: 1; visibility: visible; }
+  body.admin-sidebar-open { overflow: hidden; }
+  .admin-sidebar-toggle { display: grid; align-self: center; place-items: center; width: 2.5rem; height: 2.5rem; flex: 0 0 2.5rem; border: 0; border-radius: .4rem; background: #32180f; color: #fff; font: 700 1.25rem/1 var(--body); cursor: pointer; }
+  .dashboard-topbar { gap: .75rem; }
   .admin-brand { justify-content: center; border-bottom: 1px solid #ffffff1f; padding: 0 0 .75rem; }
   .admin-brand strong { display: none; }
   .admin-navigation { flex: none; flex-direction: column; overflow: visible; margin-top: .75rem; }

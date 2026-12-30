@@ -36,6 +36,39 @@ document.querySelectorAll(".admin-section-link").forEach(function (link) {
   });
 });
 
+const adminSidebar = $("admin-sidebar");
+const adminSidebarToggle = $("admin-sidebar-toggle");
+const adminSidebarOverlay = $("admin-sidebar-overlay");
+
+function setAdminSidebarOpen(isOpen) {
+  if (!adminSidebar || !adminSidebarToggle) return;
+  adminSidebar.classList.toggle("is-open", isOpen);
+  adminSidebarToggle.setAttribute("aria-expanded", String(isOpen));
+  adminSidebarToggle.setAttribute("aria-label", isOpen ? "Close admin sidebar" : "Open admin sidebar");
+  if (adminSidebarOverlay) adminSidebarOverlay.classList.toggle("is-visible", isOpen);
+  document.body.classList.toggle("admin-sidebar-open", isOpen);
+}
+
+if (adminSidebarToggle) {
+  adminSidebarToggle.addEventListener("click", function () {
+    setAdminSidebarOpen(!adminSidebar.classList.contains("is-open"));
+  });
+}
+if (adminSidebarOverlay) {
+  adminSidebarOverlay.addEventListener("click", function () { setAdminSidebarOpen(false); });
+}
+document.querySelectorAll(".admin-section-link").forEach(function (link) {
+  link.addEventListener("click", function () {
+    if (window.matchMedia("(max-width: 46rem)").matches) setAdminSidebarOpen(false);
+  });
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && adminSidebar && adminSidebar.classList.contains("is-open")) {
+    setAdminSidebarOpen(false);
+    if (adminSidebarToggle) adminSidebarToggle.focus();
+  }
+});
+
 function csvEscape(value) {
   return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
 }
