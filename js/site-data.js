@@ -1,8 +1,13 @@
-// Shared data. Saved in THIS browser only.
+// Shared data. Saved in localStorage for this website origin.
 const KEY = "maame-admin-data";
 function loadData() {
-  const blank = { orders: [], items: [], prices: {}, itemImages: {}, notice: "", noticeEnabled: true, noticeType: "promo", cover: "", covers: [] };
-  try { return Object.assign(blank, JSON.parse(localStorage.getItem(KEY))); } catch (e) { return blank; }
+  const blank = { orders: [], items: [], prices: {}, itemImages: {}, hiddenItems: [], deletedItems: [], notice: "", noticeEnabled: true, noticeType: "promo", cover: "", covers: [] };
+  try {
+    const stored = JSON.parse(localStorage.getItem(KEY));
+    return stored ? Object.assign(blank, stored) : blank;
+  } catch (e) {
+    return blank;
+  }
 }
 function el(tag, text, cls) {
   const node = document.createElement(tag);
@@ -11,8 +16,8 @@ function el(tag, text, cls) {
   return node;
 }
 
-// Apply the admin's changes to the home and menu pages
-(function () {
+let coverTimer = null;
+function applySiteData() {
   const data = loadData();
   const banner = document.getElementById("announcement-banner");
   if (banner && data.notice && data.noticeEnabled !== false) {
@@ -24,37 +29,112 @@ function el(tag, text, cls) {
   } else if (banner) {
     banner.hidden = true;
   }
+
   const slideshow = document.getElementById("cover-slideshow");
-  const cover = document.getElementById("cover-image");
   const covers = data.covers && data.covers.length ? data.covers : (data.cover ? [data.cover] : []);
-  if (slideshow && covers.length) {
-    slideshow.replaceChildren();
-    covers.forEach(function (src, index) {
-      const image = document.createElement("img");
-      image.className = "photo wide" + (index === 0 ? " active" : "");
-      image.src = src;
-      image.alt = "Featured dish";
-      slideshow.appendChild(image);
-    });
-    const images = slideshow.querySelectorAll("img");
-    let active = 0;
-    if (images.length > 1) {
-      setInterval(function () {
-        images[active].classList.remove("active");
-        active = (active + 1) % images.length;
-        images[active].classList.add("active");
-      }, 4000);
+  if (slideshow) {
+    if (coverTimer) {
+      clearInterval(coverTimer);
+      coverTimer = null;
     }
-  } else if (cover && data.cover) {
-    cover.src = data.cover;
+    slideshow.replaceChildren();
+    if (covers.length) {
+      covers.forEach(function (src, index) {
+        const image = document.createElement("img");
+        image.className = "photo wide" + (index === 0 ? " active" : "");
+        image.src = src;
+        image.alt = "Featured dish";
+        slideshow.appendChild(image);
+      });
+      const images = slideshow.querySelectorAll("img");
+      let active = 0;
+      if (images.length > 1) {
+        coverTimer = setInterval(function () {
+          images[active].classList.remove("active");
+          active = (active + 1) % images.length;
+          images[active].classList.add("active");
+        }, 4000);
+      }
+    } else {
+      const original = document.createElement("img");
+      original.id = "cover-image";
+      original.className = "photo wide";
+      original.src = "images/cover-image.jpeg";
+      original.alt = "Fresh Ghanaian food served in a bowl";
+      original.width = 1200;
+      original.height = 750;
+      original.fetchPriority = "high";
+      slideshow.appendChild(original);
+    }
   }
-  data.itemImages && Object.keys(data.itemImages).forEach(function (name) {
+
+  data.items.forEach(function (item) {
     document.querySelectorAll(".dish, .menu-item").forEach(function (card) {
       const heading = card.querySelector("h3");
-      if (heading && heading.textContent.trim().toLowerCase() === name.toLowerCase()) {
-        const image = card.querySelector("img");
-        if (image) image.src = data.itemImages[name];
-      }
+      if (!heading || heading.textContent.trim().toLowerCase() !== item.name.toLowerCase()) return;
+      const desc = card.querySelector(":scope > p:not(.price)");
+      if (desc && item.desc) desc.textContent = item.desc;
     });
   });
-})();
+
+  document.querySelectorAll(".dish, .menu-item").forEach(function (card) {
+    const heading = card.querySelector("h3");
+    if (!heading) return;
+    const name = heading.textContent.trim();
+    const isHidden = data.hiddenItems && data.hiddenItems.includes(name);
+    const isDeleted = data.deletedItems && data.deletedItems.includes(name);
+    const li = card.closest("li");
+    if (isHidden || isDeleted) {
+      if (li) li.hidden = true;
+      else card.hidden = true;
+      return;
+    }
+    if (li) li.hidden = false;
+    else card.hidden = false;
+    const price = data.prices[name];
+    if (price !== undefined) {
+      const priceElement = card.querySelector(".price");
+      if (priceElement) priceElement.textContent = "GH₵ " + price;
+    }
+    if (data.itemImages[name]) {
+      let image = card.querySelector("img");
+      if (!image && card.matches(".menu-item")) {
+        image = document.createElement("img");
+        image.className = "menu-item-photo";
+        card.prepend(image);
+      }
+      if (image) image.src = data.itemImages[name];
+    }
+  });
+
+  const list = document.getElementById("admin-managed-menu");
+  if (list) {
+    list.replaceChildren();
+    data.items.forEach(function (item) {
+      if ((data.hiddenItems && data.hiddenItems.includes(item.name)) ||
+          (data.deletedItems && data.deletedItems.includes(item.name))) return;
+      const li = el("li");
+      const link = el("a", "", "menu-item");
+      link.href = "https://wa.me/233556633773?text=" + encodeURIComponent("Hello Maame's Kitchen, I would like to order " + item.name + ".");
+      if (data.itemImages[item.name]) {
+        const image = el("img", "", "menu-item-photo");
+        image.src = data.itemImages[item.name];
+        image.alt = item.name;
+        link.append(image);
+      }
+      link.append(el("h3", item.name), el("p", item.desc), el("p", "GH₵ " + (data.prices[item.name] ?? item.price), "price"));
+      li.append(link);
+      list.append(li);
+    });
+    const section = document.getElementById("admin-menu-section");
+    if (section) section.hidden = data.items.length === 0;
+  }
+}
+
+applySiteData();
+
+window.addEventListener("storage", function (event) {
+  if (event.key === KEY) applySiteData();
+});
+
+window.MaameData = { KEY: KEY, loadData: loadData, el: el };

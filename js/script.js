@@ -109,32 +109,10 @@ if (cartItems) {
 
   getStoredCart();
 
-  let adminItems = [];
-  try { adminItems = JSON.parse(localStorage.getItem("maames-admin-items")) || []; } catch (error) { adminItems = []; }
-  adminItems.forEach(function (adminItem) {
-    let matched = false;
-    document.querySelectorAll(".menu-item").forEach(function (item) {
-      const heading = item.querySelector("h3");
-      if (heading && heading.textContent.trim().toLowerCase() === adminItem.name.toLowerCase()) {
-        const price = item.querySelector(".price");
-        if (price) price.textContent = "GH₵ " + adminItem.price;
-        matched = true;
-      }
-    });
-    if (!matched) {
-      const section = document.getElementById("admin-menu-section");
-      const list = document.getElementById("admin-managed-menu");
-      section.hidden = false;
-      const li = document.createElement("li");
-      li.innerHTML = '<a class="menu-item" href="#"><h3>' + adminItem.name.replace(/[<>&]/g, "") + '</h3><p>Available to order.</p><p class="price">GH₵ ' + adminItem.price + '</p></a>';
-      list.appendChild(li);
-    }
-  });
-
   document.querySelectorAll(".menu-item").forEach(function (item) {
     item.removeAttribute("href");
     const name = item.querySelector("h3").textContent.trim();
-    const price = Number((item.querySelector(".price").textContent.match(/\d+(?:\.\d+)?/) || [0])[0]);
+    if (item.querySelector(".add-cart")) return;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "add-cart";
@@ -142,7 +120,10 @@ if (cartItems) {
     button.addEventListener("click", function (event) {
       event.preventDefault();
       event.stopPropagation();
+      const priceElement = item.querySelector(".price");
+      const price = Number((priceElement.textContent.match(/\d+(?:\.\d+)?/) || [0])[0]);
       if (!cart[name]) cart[name] = { price: price, quantity: 0 };
+      cart[name].price = price;
       cart[name].quantity += 1;
       saveCart();
       renderCart();
@@ -223,6 +204,36 @@ if (cartItems) {
     document.querySelector(".whatsapp-confirmation").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
     document.querySelector(".payment-form").hidden = true;
     document.querySelector(".payment-success").hidden = false;
+  });
+
+  window.addEventListener("storage", function (event) {
+    if (event.key !== "maame-admin-data") return;
+    document.querySelectorAll(".menu-item").forEach(function (item) {
+      item.removeAttribute("href");
+      const name = item.querySelector("h3").textContent.trim();
+      const priceElement = item.querySelector(".price");
+      if (!priceElement) return;
+      const price = Number((priceElement.textContent.match(/\d+(?:\.\d+)?/) || [0])[0]);
+      if (cart[name]) cart[name].price = price;
+      if (item.querySelector(".add-cart")) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "add-cart";
+      button.textContent = "Add to cart";
+      button.addEventListener("click", function (clickEvent) {
+        clickEvent.preventDefault();
+        clickEvent.stopPropagation();
+        const livePrice = Number((priceElement.textContent.match(/\d+(?:\.\d+)?/) || [0])[0]);
+        if (!cart[name]) cart[name] = { price: livePrice, quantity: 0 };
+        cart[name].price = livePrice;
+        cart[name].quantity += 1;
+        saveCart();
+        renderCart();
+      });
+      item.appendChild(button);
+    });
+    saveCart();
+    renderCart();
   });
 
   renderCart();

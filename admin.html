@@ -43,26 +43,61 @@
 
     <div id="dash" class="dashboard-shell" hidden>
       <aside class="admin-sidebar">
-        <p class="admin-sidebar-title">Dashboard</p>
-        <button type="button" class="admin-section-link active" data-section="orders-section">Orders</button>
-        <button type="button" class="admin-section-link" data-section="menu-section">Menu</button>
-        <button type="button" class="admin-section-link" data-section="website-section">Website</button>
-        <button type="button" class="admin-section-link" data-section="account-section">Account</button>
+        <div class="admin-brand">
+          <span class="admin-brand-mark">MK</span>
+          <strong>Admin Panel</strong>
+        </div>
+        <nav class="admin-navigation" aria-label="Admin dashboard">
+          <button type="button" class="admin-section-link active" data-section="orders-section"><span>▦</span> Orders</button>
+          <button type="button" class="admin-section-link" data-section="menu-section"><span>▤</span> Menu</button>
+          <button type="button" class="admin-section-link" data-section="website-section"><span>◉</span> Website</button>
+          <button type="button" class="admin-section-link" data-section="account-section"><span>⚙</span> Account</button>
+          <a class="admin-section-link" href="invoice.html"><span>▧</span> Invoices</a>
+        </nav>
+        <button type="button" class="admin-sidebar-logout" id="sidebar-logout">↪ Log out</button>
       </aside>
       <div class="dashboard-content">
+        <header class="dashboard-topbar">
+          <div>
+            <p class="dashboard-eyebrow">Maame's Kitchen</p>
+            <h2>Admin dashboard</h2>
+          </div>
+          <div class="dashboard-admin">
+            <button type="button" class="dashboard-notification" aria-label="Notifications">♢</button>
+            <span class="dashboard-avatar">MK</span>
+            <div><strong>Admin</strong><small>Manager</small></div>
+          </div>
+        </header>
         <p id="msg" role="status"></p>
+        <div class="dashboard-stats" aria-label="Dashboard overview">
+          <article><span class="stat-icon">▦</span><div><small>Total orders</small><strong id="stat-orders">0</strong></div></article>
+          <article><span class="stat-icon">＋</span><div><small>New orders</small><strong id="stat-new">0</strong></div></article>
+          <article><span class="stat-icon">✓</span><div><small>Paid orders</small><strong id="stat-paid">0</strong></div></article>
+          <article><span class="stat-icon">▤</span><div><small>Menu items</small><strong id="stat-menu">0</strong></div></article>
+        </div>
         <section id="orders-section" class="admin-section active">
-          <h2>Orders</h2>
-          <button type="button" id="download-csv">Download orders CSV</button>
-          <form id="order-form">
-            <label>Customer name<input name="name" required></label>
-            <label>Phone<input name="phone" type="tel" required></label>
-            <label>Order (paste the WhatsApp message)<textarea name="items" required></textarea></label>
-            <label>Total (GH₵)<input name="total" type="number" min="0" step="0.5" required></label>
-            <button>Add order</button>
-          </form>
-          <label>Show<select id="filter"><option>All</option><option>New</option><option>Preparing</option><option>Ready</option><option>Delivered</option><option>Cancelled</option></select></label>
-          <div id="orders"></div>
+          <div class="section-heading">
+            <div><p class="dashboard-eyebrow">Order management</p><h2>Orders</h2></div>
+            <button type="button" id="download-csv">↓ Download CSV</button>
+          </div>
+          <div class="dashboard-toolbar">
+            <label class="toolbar-search">Search orders<input id="order-search" type="search" placeholder="Search customer or order"></label>
+            <label>Show<select id="filter"><option>All</option><option>New</option><option>Preparing</option><option>Ready</option><option>Delivered</option><option>Cancelled</option></select></label>
+          </div>
+          <details class="order-entry-panel">
+            <summary>＋ Add an order</summary>
+            <form id="order-form" class="order-entry-form">
+              <label>Customer name<input name="name" required></label>
+              <label>Phone<input name="phone" type="tel" required></label>
+              <label>Order (paste the WhatsApp message)<textarea name="items" required></textarea></label>
+              <label>Total (GH₵)<input name="total" type="number" min="0" step="0.5" required></label>
+              <button>Add order</button>
+            </form>
+          </details>
+          <div class="orders-table">
+            <div class="orders-table-head"><span>Customer</span><span>Order</span><span>Status</span><span>Payment</span><span>Actions</span></div>
+            <div id="orders"></div>
+          </div>
         </section>
 
         <section id="menu-section" class="admin-section">

@@ -12,12 +12,23 @@ const BASE = { "Jollof": 35, "Waakye": 30, "Plain rice and stew": 28, "Fried ric
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(data)); $("msg").textContent = "Saved on this device."; }
   catch (e) { $("msg").textContent = "Could not save. Try a smaller photo."; }
+  updateStats();
 }
 function show(loggedIn) { $("login").hidden = loggedIn; $("dash").hidden = !loggedIn; }
 function button(text, action) { const b = el("button", text); b.type = "button"; b.onclick = action; return b; }
+function updateStats() {
+  if (!$("stat-orders")) return;
+  const deleted = data.deletedItems || [];
+  const visibleMenu = Object.keys(Object.assign({}, BASE, data.prices)).filter((name) => !deleted.includes(name)).length;
+  $("stat-orders").textContent = data.orders.length;
+  $("stat-new").textContent = data.orders.filter((order) => order.status === "New").length;
+  $("stat-paid").textContent = data.orders.filter((order) => order.paid).length;
+  $("stat-menu").textContent = visibleMenu;
+}
 
 document.querySelectorAll(".admin-section-link").forEach(function (link) {
   link.addEventListener("click", function () {
+    if (!link.dataset.section) return;
     document.querySelectorAll(".admin-section-link").forEach(function (item) { item.classList.remove("active"); });
     document.querySelectorAll(".admin-section").forEach(function (section) { section.classList.remove("active"); });
     link.classList.add("active");
@@ -44,23 +55,38 @@ $("download-csv").onclick = function () {
 // Orders
 function drawOrders() {
   const filter = $("filter").value;
-  const cards = data.orders.filter((o) => filter === "All" || o.status === filter).map(function (o) {
-    const card = el("article", "", "order");
+  const search = ($("order-search") ? $("order-search").value : "").trim().toLowerCase();
+  const cards = data.orders.filter((o) =>
+    (filter === "All" || o.status === filter) &&
+    (!search || (o.name + " " + o.items + " " + o.phone).toLowerCase().includes(search))
+  ).map(function (o) {
+    const card = el("article", "", "order-table-row");
+    const customer = el("div", "", "order-customer");
+    customer.append(el("strong", o.name), el("small", o.phone));
+    const details = el("div", "", "order-details");
+    details.append(el("strong", o.items), el("small", "GH₵ " + o.total + " · " + o.time));
     const select = el("select");
     select.setAttribute("aria-label", "Order status");
     STATUSES.forEach((s) => select.add(new Option(s, s, false, s === o.status)));
-    select.onchange = () => { o.status = select.value; save(); drawOrders(); };
+    select.onchange = () => { o.status = select.value; save(); drawOrders(); updateStats(); };
     const paid = button(o.paid ? "Paid ✓" : "Payment pending", () => { o.paid = !o.paid; save(); drawOrders(); });
-    card.append(el("h3", o.name + " · GH₵ " + o.total), el("p", o.phone + " · " + o.time), el("p", o.items), select, paid);
+    const status = el("div", "", "order-status");
+    status.append(select);
+    const payment = el("div", "", "order-payment");
+    payment.append(paid);
+    card.append(customer, details, status, payment, el("button", "•••", "order-actions"));
     return card;
   });
   $("orders").replaceChildren(...(cards.length ? cards : [el("p", "No orders to show.")]));
+  updateStats();
 }
 
 // Prices and new items
 function drawPrices() {
   const all = Object.assign({}, BASE);
   data.items.forEach((i) => (all[i.name] = i.price));
+  data.hiddenItems = Array.isArray(data.hiddenItems) ? data.hiddenItems : [];
+  if (!Array.isArray(data.deletedItems)) data.deletedItems = [];
   $("prices").replaceChildren(...Object.keys(all).map(function (name) {
     const row = el("div", "", "menu-admin-row");
     const image = el("img");
@@ -75,7 +101,37 @@ function drawPrices() {
     file.type = "file"; file.accept = "image/*";
     file.setAttribute("aria-label", "Change image for " + name);
     file.onchange = function () { resizeImage(file.files[0], function (result) { data.itemImages[name] = result; image.src = result; save(); }); };
-    row.append(image, label, input, file);
+
+    const visible = el("button", data.hiddenItems.includes(name) ? "Hidden" : "Visible");
+    visible.type = "button";
+    visible.onclick = function () {
+      if (data.hiddenItems.includes(name)) data.hiddenItems = data.hiddenItems.filter((item) => item !== name);
+      else data.hiddenItems.push(name);
+      visible.textContent = data.hiddenItems.includes(name) ? "Hidden" : "Visible";
+      save();
+    };
+
+    row.append(image, label, input, file, visible);
+    const isDeleted = data.deletedItems.includes(name);
+    const remove = el("button", isDeleted ? "Restore" : "Delete");
+    remove.type = "button";
+    remove.onclick = function () {
+      if (isDeleted) {
+        data.deletedItems = data.deletedItems.filter((item) => item !== name);
+      } else {
+        if (!window.confirm("Delete " + name + " from the menu?")) return;
+        data.deletedItems.push(name);
+        data.hiddenItems = data.hiddenItems.filter((item) => item !== name);
+        if (data.items.some((item) => item.name === name)) {
+          data.items = data.items.filter((item) => item.name !== name);
+          delete data.prices[name];
+          delete data.itemImages[name];
+        }
+      }
+      save();
+      drawPrices();
+    };
+    row.append(remove);
     return row;
   }));
 }
@@ -96,11 +152,21 @@ function resizeImage(file, callback) {
 $("login").onsubmit = function (e) {
   e.preventDefault();
   const f = e.target.elements;
-  if (f.user.value === USER && f.pass.value === PASS) { show(true); e.target.reset(); }
+  if (f.user.value === USER && f.pass.value === PASS) {
+    sessionStorage.setItem("maameAdmin", "1");
+    show(true);
+    e.target.reset();
+  }
   else $("login-error").textContent = "Wrong username or password.";
 };
-$("logout").onclick = () => show(false);
+$("logout").onclick = function () {
+  sessionStorage.removeItem("maameAdmin");
+  show(false);
+};
+if ($("sidebar-logout")) $("sidebar-logout").onclick = $("logout").onclick;
+show(sessionStorage.getItem("maameAdmin") === "1");
 $("filter").onchange = drawOrders;
+if ($("order-search")) $("order-search").oninput = drawOrders;
 
 $("order-form").onsubmit = function (e) {
   e.preventDefault();
@@ -153,6 +219,7 @@ window.addEventListener("storage", function (event) {
   try {
     Object.assign(data, JSON.parse(event.newValue));
     drawOrders();
+    drawPrices();
   } catch (error) {
     $("msg").textContent = "Could not refresh dashboard data.";
   }
