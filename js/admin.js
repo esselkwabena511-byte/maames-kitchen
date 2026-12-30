@@ -96,11 +96,10 @@ function drawPrices() {
     const input = el("input");
     input.type = "number"; input.min = 0; input.step = 0.5;
     input.value = data.prices[name] ?? all[name];
-    input.onchange = () => { if (input.value !== "") { data.prices[name] = Number(input.value); save(); } };
     const file = el("input");
     file.type = "file"; file.accept = "image/*";
     file.setAttribute("aria-label", "Change image for " + name);
-    file.onchange = function () { resizeImage(file.files[0], function (result) { data.itemImages[name] = result; image.src = result; save(); }); };
+    file.onchange = function () { resizeImage(file.files[0], function (result) { if (result) { data.itemImages[name] = result; image.src = result; } }); };
 
     const visible = el("button", data.hiddenItems.includes(name) ? "Hidden" : "Visible");
     visible.type = "button";
@@ -108,10 +107,19 @@ function drawPrices() {
       if (data.hiddenItems.includes(name)) data.hiddenItems = data.hiddenItems.filter((item) => item !== name);
       else data.hiddenItems.push(name);
       visible.textContent = data.hiddenItems.includes(name) ? "Hidden" : "Visible";
-      save();
     };
 
-    row.append(image, label, input, file, visible);
+    const saveItem = el("button", "Save");
+    saveItem.type = "button";
+    saveItem.className = "menu-save-item";
+    saveItem.onclick = function () {
+      if (input.value !== "") data.prices[name] = Number(input.value);
+      save();
+      saveItem.textContent = "Saved";
+      setTimeout(function () { saveItem.textContent = "Save"; }, 900);
+    };
+
+    row.append(image, label, input, file, visible, saveItem);
     const isDeleted = data.deletedItems.includes(name);
     const remove = el("button", isDeleted ? "Restore" : "Delete");
     remove.type = "button";
@@ -211,6 +219,12 @@ $("cover").onchange = function (e) {
   });
 };
 $("cover-reset").onclick = () => { data.cover = ""; data.covers = []; save(); };
+if ($("save-menu")) $("save-menu").onclick = function () {
+  save();
+  const button = $("save-menu");
+  button.textContent = "Saved";
+  setTimeout(function () { button.textContent = "Save menu"; }, 900);
+};
 
 drawOrders(); drawPrices();
 
