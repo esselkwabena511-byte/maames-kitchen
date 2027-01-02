@@ -17,6 +17,13 @@ function el(tag, text, cls) {
 }
 
 let coverTimer = null;
+const DEFAULT_COVERS = [
+  "images/hero-1.jpeg",
+  "images/hero-2.jpeg",
+  "images/hero-3.jpeg",
+  "images/hero-4.jpeg",
+  "images/cover-image.jpeg"
+];
 function applySiteData() {
   const data = loadData();
   const banner = document.getElementById("announcement-banner");
@@ -31,7 +38,7 @@ function applySiteData() {
   }
 
   const slideshow = document.getElementById("cover-slideshow");
-  const covers = data.covers && data.covers.length ? data.covers : (data.cover ? [data.cover] : []);
+  const covers = data.covers && data.covers.length ? data.covers : (data.cover ? [data.cover] : DEFAULT_COVERS);
   if (slideshow) {
     if (coverTimer) {
       clearInterval(coverTimer);
@@ -43,7 +50,7 @@ function applySiteData() {
       track.className = "cover-slideshow-track";
       covers.forEach(function (src, index) {
         const image = document.createElement("img");
-        image.className = "photo wide";
+        image.className = "photo wide" + (index === 0 ? " active" : "");
         image.src = src;
         image.alt = "Featured dish " + (index + 1);
         track.appendChild(image);
@@ -51,6 +58,19 @@ function applySiteData() {
       slideshow.appendChild(track);
       const images = slideshow.querySelectorAll("img");
       let active = 0;
+      function updateTrack() {
+        const activeImage = images[active];
+        if (!activeImage) return;
+        images.forEach(function (image, index) {
+          image.classList.toggle("active", index === active);
+        });
+        const viewportCenter = slideshow.clientWidth / 2;
+        const imageCenter = activeImage.offsetLeft + activeImage.offsetWidth / 2;
+        track.style.transform = "translateX(" + (viewportCenter - imageCenter) + "px)";
+      }
+      updateTrack();
+      window.requestAnimationFrame(updateTrack);
+      window.addEventListener("resize", updateTrack);
       if (covers.length > 1) {
         const dots = document.createElement("div");
         dots.className = "cover-slideshow-dots";
@@ -62,7 +82,7 @@ function applySiteData() {
           dot.setAttribute("aria-label", "Show featured image " + (index + 1));
           dot.onclick = function () {
             active = index;
-            track.style.transform = "translateX(-" + (active * 100) + "%)";
+            updateTrack();
             dots.querySelectorAll(".cover-slideshow-dot").forEach(function (item, dotIndex) {
               item.classList.toggle("active", dotIndex === active);
             });
@@ -74,7 +94,7 @@ function applySiteData() {
       if (images.length > 1) {
         coverTimer = setInterval(function () {
           active = (active + 1) % images.length;
-          track.style.transform = "translateX(-" + (active * 100) + "%)";
+          updateTrack();
           const dots = slideshow.querySelector(".cover-slideshow-dots");
           if (dots) dots.querySelectorAll(".cover-slideshow-dot").forEach(function (dot, dotIndex) {
             dot.classList.toggle("active", dotIndex === active);
@@ -82,15 +102,16 @@ function applySiteData() {
         }, 4000);
       }
     } else {
-      const original = document.createElement("img");
-      original.id = "cover-image";
-      original.className = "photo wide";
-      original.src = "images/cover-image.jpeg";
-      original.alt = "Fresh Ghanaian food served in a bowl";
-      original.width = 1200;
-      original.height = 750;
-      original.fetchPriority = "high";
-      slideshow.appendChild(original);
+      const track = document.createElement("div");
+      track.className = "cover-slideshow-track";
+      DEFAULT_COVERS.forEach(function (src) {
+        const original = document.createElement("img");
+        original.className = "photo wide";
+        original.src = src;
+        original.alt = "Featured Ghanaian dish";
+        track.appendChild(original);
+      });
+      slideshow.appendChild(track);
     }
   }
 
