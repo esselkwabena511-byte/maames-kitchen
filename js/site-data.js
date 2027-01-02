@@ -61,6 +61,7 @@ function applySiteData() {
       function updateTrack() {
         const activeImage = images[active];
         if (!activeImage) return;
+        slideshow.style.setProperty("--cover-bg", "url('" + activeImage.currentSrc + "')");
         images.forEach(function (image, index) {
           image.classList.toggle("active", index === active);
         });
