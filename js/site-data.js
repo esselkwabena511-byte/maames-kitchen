@@ -39,20 +39,46 @@ function applySiteData() {
     }
     slideshow.replaceChildren();
     if (covers.length) {
+      const track = document.createElement("div");
+      track.className = "cover-slideshow-track";
       covers.forEach(function (src, index) {
         const image = document.createElement("img");
-        image.className = "photo wide" + (index === 0 ? " active" : "");
+        image.className = "photo wide";
         image.src = src;
-        image.alt = "Featured dish";
-        slideshow.appendChild(image);
+        image.alt = "Featured dish " + (index + 1);
+        track.appendChild(image);
       });
+      slideshow.appendChild(track);
       const images = slideshow.querySelectorAll("img");
       let active = 0;
+      if (covers.length > 1) {
+        const dots = document.createElement("div");
+        dots.className = "cover-slideshow-dots";
+        dots.setAttribute("aria-label", "Choose featured image");
+        covers.forEach(function (_, index) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "cover-slideshow-dot" + (index === 0 ? " active" : "");
+          dot.setAttribute("aria-label", "Show featured image " + (index + 1));
+          dot.onclick = function () {
+            active = index;
+            track.style.transform = "translateX(-" + (active * 100) + "%)";
+            dots.querySelectorAll(".cover-slideshow-dot").forEach(function (item, dotIndex) {
+              item.classList.toggle("active", dotIndex === active);
+            });
+          };
+          dots.appendChild(dot);
+        });
+        slideshow.appendChild(dots);
+      }
       if (images.length > 1) {
         coverTimer = setInterval(function () {
-          images[active].classList.remove("active");
           active = (active + 1) % images.length;
-          images[active].classList.add("active");
+          track.style.transform = "translateX(-" + (active * 100) + "%)";
+          const dots = slideshow.querySelector(".cover-slideshow-dots");
+          if (dots) dots.querySelectorAll(".cover-slideshow-dot").forEach(function (dot, dotIndex) {
+            dot.classList.toggle("active", dotIndex === active);
+          });
         }, 4000);
       }
     } else {

@@ -187,7 +187,25 @@ function resizeImage(file, callback) {
     canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
     callback(canvas.toDataURL("image/jpeg", 0.78));
   };
+  img.onerror = function () { callback(""); };
   img.src = URL.createObjectURL(file);
+}
+
+function drawCoverPreview() {
+  const preview = $("cover-preview");
+  if (!preview) return;
+  const covers = data.covers && data.covers.length ? data.covers : (data.cover ? [data.cover] : []);
+  preview.replaceChildren();
+  covers.forEach(function (src) {
+    const image = el("img");
+    image.src = src;
+    image.alt = "Current cover photo";
+    preview.appendChild(image);
+  });
+  if (!covers.length) {
+    const empty = el("small", "Using the original cover photo.");
+    preview.appendChild(empty);
+  }
 }
 
 $("login").onsubmit = function (e) {
@@ -241,17 +259,16 @@ $("notice-form").onsubmit = (e) => {
 $("cover").onchange = function (e) {
   const files = Array.from(e.target.files);
   if (!files.length) return;
-  data.covers = [];
-  let remaining = files.length;
-  files.forEach(function (file) {
-    resizeImage(file, function (image) {
-      if (image) data.covers.push(image);
-      remaining -= 1;
-      if (remaining === 0) { data.cover = data.covers[0] || ""; save(); }
-    });
+  Promise.all(files.map(function (file) {
+    return new Promise(function (resolve) { resizeImage(file, resolve); });
+  })).then(function (images) {
+    data.covers = images.filter(Boolean);
+    data.cover = data.covers[0] || "";
+    save();
+    drawCoverPreview();
   });
 };
-$("cover-reset").onclick = () => { data.cover = ""; data.covers = []; save(); };
+$("cover-reset").onclick = () => { data.cover = ""; data.covers = []; save(); drawCoverPreview(); };
 if ($("save-menu")) $("save-menu").onclick = function () {
   save();
   const button = $("save-menu");
@@ -259,7 +276,7 @@ if ($("save-menu")) $("save-menu").onclick = function () {
   setTimeout(function () { button.textContent = "Save menu"; }, 900);
 };
 
-drawOrders(); drawPrices();
+drawOrders(); drawPrices(); drawCoverPreview();
 
 window.addEventListener("storage", function (event) {
   if (event.key !== KEY || !event.newValue) return;

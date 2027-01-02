@@ -64,6 +64,28 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   revealTargets.forEach(function (target) { target.classList.add("is-visible"); });
 }
 
+// Single-card selection with clear visual feedback.
+const selectableCards = document.querySelectorAll(".dish, .menu-item");
+selectableCards.forEach(function (card) {
+  card.setAttribute("tabindex", "0");
+  card.setAttribute("aria-pressed", "false");
+  card.addEventListener("click", function (event) {
+    if (event.target.closest("button")) return;
+    const group = card.closest(".dishes, .menu");
+    if (group) group.querySelectorAll(".dish, .menu-item").forEach(function (item) {
+      item.classList.remove("is-selected");
+      item.setAttribute("aria-pressed", "false");
+    });
+    card.classList.add("is-selected");
+    card.setAttribute("aria-pressed", "true");
+  });
+  card.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    card.click();
+  });
+});
+
 // Menu cart and payment checkout.
 const cartItems = document.querySelector(".cart-items");
 if (cartItems) {
