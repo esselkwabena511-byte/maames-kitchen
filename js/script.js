@@ -149,6 +149,12 @@ if (cartItems) {
       cart[name].quantity += 1;
       saveCart();
       renderCart();
+      button.classList.add("added");
+      button.textContent = "Added ✓";
+      window.setTimeout(function () {
+        button.classList.remove("added");
+        button.textContent = "Add to cart";
+      }, 1200);
     });
     item.appendChild(button);
   });
