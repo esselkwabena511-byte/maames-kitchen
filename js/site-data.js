@@ -65,9 +65,7 @@ function applySiteData() {
         images.forEach(function (image, index) {
           image.classList.toggle("active", index === active);
         });
-        const viewportCenter = slideshow.clientWidth / 2;
-        const imageCenter = activeImage.offsetLeft + activeImage.offsetWidth / 2;
-        track.style.transform = "translateX(" + (viewportCenter - imageCenter) + "px)";
+        track.style.transform = "translateX(-" + (active * 100) + "%)";
       }
       updateTrack();
       window.requestAnimationFrame(updateTrack);
