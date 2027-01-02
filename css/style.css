@@ -21,7 +21,7 @@ body.cart-open { overflow: hidden; }
 .announcement-banner.banner-alert { background: #b3261e; }
 .announcement-banner .announcement-track { display: inline-block; white-space: nowrap; animation: banner-scroll 18s linear infinite; }
 @keyframes banner-scroll { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
-.cover-slideshow { position: relative; height: clamp(16rem, 42vw, 32rem); overflow: hidden; border-radius: 1.25rem; background: #fff; box-shadow: 0 12px 28px #32180f18; }
+.cover-slideshow { position: relative; height: clamp(19rem, 45vw, 35rem); overflow: hidden; border-radius: 1.25rem; background: #fff; box-shadow: 0 12px 28px #32180f18; }
 .cover-slideshow-track { position: absolute; z-index: 1; inset: 0; display: flex; width: 100%; height: 100%; transition: transform .8s cubic-bezier(.2,.75,.25,1); will-change: transform; }
 .cover-slideshow-track img { flex: 0 0 100%; width: 100%; min-width: 100%; height: 100%; border: 0; border-radius: 1.25rem; opacity: 0; position: static; object-fit: cover; filter: none; transform: none; transition: opacity .8s ease; }
 .cover-slideshow-track img.active { opacity: 1; z-index: 2; }
@@ -45,11 +45,11 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow
 
 /* Hero */
 .hero { background: #fff; color: var(--ink); }
-.hero .wrap { padding-top: 1.25rem; }
+.hero .wrap { padding-top: .35rem; }
 .hero .btn, .about .btn { background: var(--orange-gradient); color: #fff; }
 .hero h1 { margin-top: 1.25rem; }
-.brand { color: inherit; font-size: 1.3rem; margin-bottom: 1.25rem; }
-.nav-toggle { position: static; display: block; z-index: 40; border: 0; border-radius: .4rem; background: var(--burnt-orange); color: #fff; font: 700 1rem/1 var(--body); padding: .7rem .85rem; margin: 0 0 1.25rem auto; box-shadow: 0 4px 14px #32180f55; cursor: pointer; }
+.brand { color: inherit; font-size: 1.3rem; margin-bottom: .7rem; }
+.nav-toggle { position: static; display: block; z-index: 40; border: 0; border-radius: .4rem; background: var(--burnt-orange); color: #fff; font: 700 1rem/1 var(--body); padding: .7rem .85rem; margin: 0 0 .75rem auto; box-shadow: 0 4px 14px #32180f55; cursor: pointer; }
 .nav { position: fixed; z-index: 60; inset: 0 auto 0 0; width: min(17rem, 82vw); display: flex; flex-direction: column; gap: .55rem; margin: 0; padding: 1.25rem; background: #ffffff; color: var(--burnt-orange-dark); transform: translateX(-105%); transition: transform .28s ease; box-shadow: 8px 0 30px #32180f55; }
 .nav.is-open { transform: translateX(0); }
 .nav-title { font-family: var(--head); font-size: 1.35rem; margin: 1.8rem 0 .75rem; }
